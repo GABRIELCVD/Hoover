@@ -27,6 +27,15 @@ Robô 4 rodas com Arduino Uno, sensor ultrassônico HC-SR04, barra seguidora de 
 
 Só os pinos 3, 5, 6, 9, 10 e 11 têm PWM no Uno. A biblioteca `Servo` desativa o PWM dos pinos 9 e 10, por isso os motores usam 3, 5, 6 e 11.
 
+## Objetivo
+
+Fazer o Hoover seguir linha e desviar de obstáculos usando a câmera, de forma independente (autônoma):
+
+- A câmera enxerga a linha e o Pi calcula para onde virar (visão computacional com OpenCV).
+- A câmera também enxerga obstáculos à frente; o Pi desvia antes de bater.
+- O Arduino continua cuidando dos motores e da segurança (bumpers e HC-SR04 como reserva).
+- Arquitetura: Pi (visão) → comando `V <esq> <dir>` por USB → Arduino (motores).
+
 ## Arquivos
 
 - `arduino/robo.ino` — desvio de obstáculo com PWM, bumper e varredura com servo
